@@ -1,29 +1,22 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "breathe-and-go",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
-  "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
-  },
-  "license": "ISC",
-  "author": "Anmol Dash",
+  "private": true,
+  "description": "INST377 final project ",
   "type": "commonjs",
   "main": "index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "start": "nodemon -e '*'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test",
+    "check:live": "node scripts/check-live.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.2",
-    "body-parser": "^2.4.0",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "nodemon": "^3.1.14",
-    "usa-state-validator": "^1.0.6"
+    "@supabase/supabase-js": "2.119.2",
+    "dotenv": "18.0.10",
+    "express": "5.3.0"
   }
 }

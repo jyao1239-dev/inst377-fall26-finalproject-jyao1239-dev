@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Planner | Breathe &amp; Go</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js" integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script defer src="/planner.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Breathe and Go home"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19C4 8 10 4 20 4c0 10-4 16-15 16M4 20l10-10"/></svg></span> Breathe &amp; Go</a>
+    <ul><li><a href="/">Home</a></li><li><a href="/planner.html" aria-current="page">Planner</a></li><li><a href="/about.html">About</a></li></ul>
+  </nav></header>
+  <main id="main" class="wrap main">
+    <header class="page-intro">
+      <p class="eyebrow">Five-day outlook</p>
+      <h1>Activity Planner</h1>
+      <p class="lead">Find a city, check its weather and air quality, and choose a time outside.</p>
+    </header>
+
+    <section class="card" aria-labelledby="find-title">
+      <h2 id="find-title">1. Find a city</h2>
+      <form id="city-form" class="search-form">
+        <label for="city-query">City name</label>
+        <div class="form-row">
+          <input id="city-query" name="query" type="search" minlength="2" maxlength="80" placeholder="e.g. College Park" required>
+          <button id="city-submit" type="submit">Search</button>
+          <button id="try-example" type="button" class="secondary">Try College Park</button>
+        </div>
+      </form>
+      <p class="muted status" id="search-status" role="status">Search for a city to load its forecast.</p>
+      <ul id="locations" class="locations" aria-label="City results"></ul>
+    </section>
+
+    <p id="forecast-status" class="status notice" role="status" hidden></p>
+    <section id="forecast" class="forecast" hidden aria-labelledby="forecast-title">
+      <div class="card">
+        <div class="section-heading"><div><p class="eyebrow">Current conditions</p><h2 id="forecast-title"></h2></div><p id="local-zone" class="muted"></p></div>
+        <dl class="metrics">
+          <div><dt>Temperature</dt><dd id="now-temp">—</dd></div>
+          <div><dt>Wind</dt><dd id="now-wind">—</dd></div>
+          <div><dt>U.S. AQI</dt><dd id="now-aqi">—</dd></div>
+          <div><dt>PM2.5 / PM10</dt><dd id="now-pm">—</dd></div>
+        </dl>
+        <p id="reading-times" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>Five-day outlook</h2>
+        <ul id="forecast-days" class="days"></ul>
+      </div>
+      <div class="card">
+        <h2>2. Pick a date and hour</h2>
+        <div class="select-row">
+          <div class="field"><label for="plan-date">Date in this city</label><input id="plan-date" type="date" aria-describedby="date-help"></div>
+          <div class="field"><label for="plan-hour">Local time</label><select id="plan-hour"></select></div>
+        </div>
+        <p id="date-help" class="muted">Only future forecast hours can be saved.</p>
+        <p id="chart-label" class="muted">Hourly temperature and U.S. AQI</p>
+        <div id="chart-wrap" class="chart-wrap"><canvas id="conditions-chart" aria-describedby="chart-label" aria-label="Hourly temperature and U.S. AQI chart" role="img"></canvas></div>
+        <p id="selected-values" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>3. Save an activity</h2>
+        <div class="rating-block" aria-live="polite"><strong class="badge" id="rating">Unavailable</strong><p id="rating-reason">Choose a date and hour to see the rating.</p></div>
+        <p class="muted">The rating is for planning, not medical advice. <a href="/about.html">How it works</a></p>
+        <form id="plan-form" class="form-row">
+          <div class="field"><label for="activity">Activity</label><select id="activity"><option>Walk</option><option>Run</option><option>Bike</option><option>Outdoor time</option></select></div>
+          <button id="save-plan" type="submit" disabled>Save plan</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="plans-title">
+      <div class="section-heading"><div><h2 id="plans-title">Saved Plans</h2><p class="muted">Plans for this browser, with a snapshot of the conditions when saved.</p></div>
+        <button id="reload-plans" type="button" class="secondary">Refresh plans</button>
+      </div>
+      <p id="plans-status" class="status" role="status">Loading saved plans…</p>
+      <ul id="saved-plans" class="saved-plans"></ul>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>Breathe &amp; Go · INST377</p><a href="/about.html#sources">Data sources and limitations</a></footer>
+</body>
+</html>

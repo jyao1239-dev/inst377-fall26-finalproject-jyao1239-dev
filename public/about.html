@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Breathe &amp; Go</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Breathe and Go home"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19C4 8 10 4 20 4c0 10-4 16-15 16M4 20l10-10"/></svg></span> Breathe &amp; Go</a>
+    <ul><li><a href="/">Home</a></li><li><a href="/planner.html">Planner</a></li><li><a href="/about.html" aria-current="page">About</a></li></ul>
+  </nav></header>
+  <main id="main" class="wrap main">
+    <header class="page-intro">
+      <p class="eyebrow">About the project</p>
+      <h1>Weather and air, side by side</h1>
+      <p class="lead">Breathe &amp; Go is for people who want a simple way to plan their outdoor time.</p>
+    </header>
+    <div class="about-grid">
+      <section class="card"><h2>How to use the planner</h2>
+        <ol class="steps"><li>Search for a city and choose the right result.</li><li>Check the outlook, then pick a date and hour in the city’s time zone.</li><li>Pick an activity, read the rating, and save the plan if you want to keep it.</li></ol>
+        <p><a href="/planner.html">Go to the Activity Planner</a></p>
+      </section>
+      <section class="card"><h2>How the rating works</h2>
+        <p>These labels are the app’s simple planning rules, not official safety or medical advice.</p>
+        <dl class="rule-list">
+          <dt>Unavailable</dt><dd>Temperature, precipitation probability, or U.S. AQI is missing.</dd>
+          <dt>Avoid</dt><dd>U.S. AQI is above 100, precipitation probability is above 60%, or temperature is outside 5–35 °C.</dd>
+          <dt>Good</dt><dd>U.S. AQI is 50 or below, precipitation probability is 30% or below, and temperature is 10–30 °C.</dd>
+          <dt>Caution</dt><dd>The data is complete but does not match either the Good or Avoid rules.</dd>
+        </dl>
+      </section>
+      <section class="card" id="sources"><h2>Data sources</h2>
+        <ul class="steps">
+          <li>City search: <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo Geocoding</a>, based on <a href="https://www.geonames.org/">GeoNames</a>.</li>
+          <li>Weather: <a href="https://open-meteo.com/en/docs">Open-Meteo Weather Forecast</a>.</li>
+          <li>Air quality: <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality</a> and the <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service (CAMS)</a>.</li>
+        </ul>
+        <p>These are forecasts, not on-site measurements. Later hours may have less data. An empty chart segment means a value was unavailable.</p>
+      </section>
+      <section class="card"><h2>About saved plans</h2>
+        <p>Plans are stored in Supabase and tied to this browser by a cookie. There is no account, and plans do not sync between browsers. Clearing the cookie loses access to your plans.</p>
+        <p>The rating saved with a plan is a snapshot, not a live update. Check the latest conditions before leaving.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer"><p>Breathe &amp; Go · INST377</p><a href="/about.html#sources">Data sources and limitations</a></footer>
+</body>
+</html>
