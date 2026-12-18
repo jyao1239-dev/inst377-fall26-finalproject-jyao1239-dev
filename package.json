@@ -2,7 +2,7 @@
   "name": "breathe-and-go",
   "version": "1.0.0",
   "private": true,
-  "description": "INST377 final project ",
+  "description": "INST377 final project built from the Week 13 Express and Supabase starter.",
   "type": "commonjs",
   "main": "index.js",
   "engines": {
