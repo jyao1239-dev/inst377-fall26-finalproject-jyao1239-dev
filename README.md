@@ -1,6 +1,6 @@
 # Breathe & Go
 
-**INST377 Final Project** · [Live site](.vercel.app/) · [Activity Planner](.vercel.app/planner.html)
+**INST377 Final Project** · [Live site](https://finalproject-jyao1239.vercel.app/) · [Activity Planner](https://finalproject-jyao1239.vercel.app//planner.html)
 
 Breathe & Go helps students and commuter users to plan activities out in the open air. Users can look up a city, compare five-day forecast and U.S. AQI for the forecast, and rate the hour they have chosen. They may save an activity such as walking, jogging, cycling, and even delete the saved activity from the same browser.
 
