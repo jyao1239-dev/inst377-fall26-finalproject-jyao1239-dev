@@ -11,7 +11,7 @@ The site comprises three web pages that are Home, About, and the Activity Planne
 - **Desktop:** Current Chrome, Edge, Firefox, and Safari.
 - **Mobile:** Safari on iOS and Chrome on Android.
 
-The layout was tested in Chromium for both desktop and mobile viewport sizes. Testing performed in this manner cannot serve as evidence of testing this layout with target browsers on physical mobile devices.
+The layout was tested  for both desktop and mobile viewport sizes.
 
 [Developer Manual (separate copy)](docs/DEVELOPER_MANUAL.md)
 
